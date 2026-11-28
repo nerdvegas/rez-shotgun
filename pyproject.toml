@@ -20,8 +20,8 @@ dependencies = []
 # sphinx-build docs docs/_build
 docs = [
     "sphinx>=8.1",
-    "m2r2",
+    "m2r2",  # mdinclude and lightweight .md parsing
     "sphinx-autoapi>=0.1.0",
-    "furo",
+    "furo",  # Theme
     "rez >= 3.5",
 ]

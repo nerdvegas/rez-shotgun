@@ -73,7 +73,6 @@ extensions = [
     "sphinx.ext.napoleon",
     # See pyproject.toml:project.optional-dependencies:docs
     "autoapi.extension",
-    "sphinx_rtd_theme",
     "m2r2",
 ]
 
