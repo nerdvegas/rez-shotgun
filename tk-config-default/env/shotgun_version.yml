@@ -1,4 +1,0 @@
-engines:
-  tk-shotgun:
-    apps:
-      tk-multi-launchrez_maya_2019: '@launch_rez_maya_2019'  # Insert this for rez Maya 2019!
