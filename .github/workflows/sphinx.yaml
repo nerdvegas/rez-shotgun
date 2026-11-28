@@ -3,13 +3,12 @@ on:
   release:
     types: [published]
   push:
-    paths:
+    branches: [master]
+    paths: &docs-paths
       - "docs/**"
       - "tk-*/**/*.py"
   pull_request:
-    paths:
-      - "docs/**"
-      - "tk-*/**/*.py"
+    paths: *docs-paths
 
 jobs:
   build:
@@ -23,7 +22,9 @@ jobs:
           python-version: 3.13
           # Don't "cache: 'pip'" otherwise changed dependencies won't be picked up
       - run: pip install -e ".[docs]"
-      - run: sphinx-build docs docs/_build
+      - run: >-
+          sphinx-build --fresh-env --show-traceback -vv
+          docs docs/_build
       - uses: actions/upload-artifact@v7
         with:
           name: html-docs
