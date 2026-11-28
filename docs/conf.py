@@ -23,7 +23,9 @@ __repo_root__ = __repo_docs__.parent
 def __get_authors() -> list[str]:
     # It's not big so ok to load into memory
     contents = (__repo_root__ / "AUTHORS.md").read_text()
-    regex = re.compile(r"^\s*-\s*\[([^\]]+)", flags=re.MULTILINE)
+    regex = re.compile(r"^\s*-\s+\[([^\]]+)", flags=re.MULTILINE)
+
+    # extracts "Author Name" from lines starting with the likes of "- [Author Name]"
     return [found[1] for found in regex.finditer(contents)]
 
 
@@ -31,6 +33,8 @@ def __get_latest_version() -> str:
     # It's not big so ok to load into memory
     contents = (__repo_root__ / "CHANGELOG.md").read_text()
     regex = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", flags=re.MULTILINE)
+
+    # extracts SemVer version numbers found
     iter_versions = (found[1] for found in regex.finditer(contents))
     return next(iter_versions, "unknown")
 
