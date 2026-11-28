@@ -12,15 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `pyproject.toml` to centralise future tools and configs
 - Dates to all previous releases in this `CHANGELOG.md`
+- Dynamically load authors for Sphinx docs build
 
 ### Changed
 
 - Modernised docs build with `furo` theme and Python 3 syntax/libraries
-- Modernised CI calls and versions
-  - Use caching where available
-- Updated wording to reflect 2026 branding
+  - Moved previous `doc_requirements.txt` into `pyproject.toml`
+- Modernised CI calls and versions (targeting Python 3.13)
+- Updated `README.md` wording to reflect 2026 branding
 - `.gitignore` contents to match `Python.gitignore` from github.com/github/gitignore
-- Modernised URL to Rez docs
+- Modernised URL to Rez docs website
 
 
 ## [0.4.1] - 2020-10-27
