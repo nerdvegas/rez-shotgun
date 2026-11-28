@@ -46,7 +46,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Cache tk-config
+        id: cache-tk-config
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}
+          key: tk-config-${{ matrix.tk-config }}-${{ matrix.config-release }}
+          restore-keys: |
+            tk-config-${{ matrix.tk-config }}-
+            tk-config-
+
       - name: Download ${{matrix.tk-config}}
+        if: steps.cache-tk-config.outputs.cache-hit != 'true'
         run: |
           mkdir -vp "${{ runner.temp }}"
           curl -sSL "$SRC_URL" \
