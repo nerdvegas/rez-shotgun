@@ -13,14 +13,14 @@ This will be adjusted as we slowly update everything for 1.0.0 release, tracked 
 - [ ] Modernised repo files and CI
   - [ ] pre-commit
   - [ ] ruff
-  - [ ] docs theme and build configs
+  - [x] docs theme and build configs
 - [ ] Remove support for old `tk-config-default` (the one not suffixed by `2`)
 - [ ] Target Python 3.9 as a minimum
   - [ ] Modernise Python language and libraries used
-- [ ] Date all releases
+- [x] Date all releases
 
 
-## [0.4.1]
+## [0.4.1] - 2020-10-27
 
 ### Fixed
 
@@ -28,14 +28,14 @@ This will be adjusted as we slowly update everything for 1.0.0 release, tracked 
 - Missing badges for Sphinx Workflow and GitHub Pages URL.
 
 
-## [0.4.0]
+## [0.4.0] - 2020-10-27
 
 ### Added
 
 - Sphinx Documentation and GitHub Pages deployment (#3).
 
 
-## [0.3.0]
+## [0.3.0] - 2020-10-27
 
 ### Added
 
@@ -48,7 +48,7 @@ This will be adjusted as we slowly update everything for 1.0.0 release, tracked 
 - Cleaned up links in README
 
 
-## [0.2.0]
+## [0.2.0] - 2020-07-28
 
 ### Added
 
@@ -61,7 +61,7 @@ This will be adjusted as we slowly update everything for 1.0.0 release, tracked 
 - [Black formatted][black] ([GitHub #5])
 
 
-## [0.1.0]
+## [0.1.0] - 2020-04-20
 
 ### Added
 
