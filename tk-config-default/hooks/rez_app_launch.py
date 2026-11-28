@@ -4,6 +4,7 @@ Please note that this requires Rez to be installed as a package,
 which exposes the Rez Python API. With a proper Rez installation, you can do
 this by running ``rez-bind rez``.
 """
+
 from __future__ import print_function
 
 import os
@@ -63,8 +64,8 @@ class AppLaunch(tank.Hook):
 
         use_rez = False
         if self.check_rez():
-            from rez.resolved_context import ResolvedContext
             from rez.config import config
+            from rez.resolved_context import ResolvedContext
 
             # Define variables used to bootstrap tank from overwrite on first reference
             # PYTHONPATH is used by tk-maya

@@ -8,7 +8,7 @@
 
 This hook is executed to launch applications, potentially in a Rez context.
 
-It is **NOT** official/supported by Shotgun Software, but by
+It is **NOT** official/supported by Autodesk, but by
 [third-party contributors](/AUTHORS.md)
 
 Please note that this requires Rez to be installed as a package, i.e.
@@ -16,18 +16,17 @@ able to `rez env rez`, which exposes the Rez Python API.
 
 With a proper Rez installation, you can do this by running `rez-bind rez`.
 
-
 To keep a copy of the original `rez_app_launch.py`, there are 2 variants
 available:
 
 - [tk-config-default2] is the latest pipeline configuration style
 
-  - Currently supported by Shotgun Software
+  - Currently supported by Autodesk
   - Will be targeting this going forward for `rez_app_launch.py`
 
 - [tk-config-default] is the legacy pipeline configuration style
 
-  - Less supported by Shotgun Software
+  - Less supported by Autodesk
   - The original `rez_app_launch.py`, only updated to keep it functional
 
 > As of writing, the 2 `rez_app_launch.py` was tested at [WWFX UK]
@@ -37,7 +36,7 @@ available:
 
 ## Installation
 
-1. Setup custom pipeline configuration for your Shotgun project
+1. Ensure your FlowPT project is setup using custom pipeline configurations
 
    See ["Advanced project setup" steps](https://youtu.be/7qZfy7KXXX0?t=1170)
    video or checkout [this official tutorial page](https://developer.shotgunsoftware.com/5d83a936/#accessing-the-default-configuration)
@@ -73,14 +72,14 @@ After setting up the advanced pipeline configurations and copying in the
 Python hook file, setting up applications to be launched from Rez are done by:
 
 1. Defining applications to be launched
-1. Exposing those applications to be launched in various Shotgun *apps*
+1. Exposing those applications to be launched in various *apps*
 
 Then, you should be able to see and launch applications in rez context in:
 
-- **Shotgun Create** app: setup by [tk-desktop2]
-- **Shotgun Desktop** app: setup by [tk-desktop]
-- Menus in the **Shotgun Website**: setup by [tk-shotgun]
-- **Shotgun Shell**: setup by [tk-shell]
+- **Create** app: setup by [tk-desktop2]
+- **Desktop** app: setup by [tk-desktop]
+- Menus in the **Website**: setup by [tk-shotgun]
+- **Shell**: setup by [tk-shell]
 
 ### tk-config-default2
 
@@ -133,7 +132,7 @@ Otherwise, manually...
    ```
 
 1. Expose those `settings.tk-tk-multi-launchapp.*` application configurations
-   for Shotgun *apps* which launches applications
+   for *apps* which launches applications
 
    i.e. inside `<config>/env/includes/settings/`:
 

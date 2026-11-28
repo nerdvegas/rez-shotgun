@@ -4,6 +4,7 @@ Please note that this requires Rez to be installed as a package,
 which exposes the Rez Python API. With a proper Rez installation, you can do
 this by running ``rez-bind rez``.
 """
+
 from __future__ import absolute_import
 from __future__ import division
 from __future__ import print_function

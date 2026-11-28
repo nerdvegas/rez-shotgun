@@ -2,11 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## [0.4.1]
+## [0.5.0] - 2026-11-28
+
+### Added
+
+- `pyproject.toml` to centralise future tools and configs
+- Dates to all previous releases in this `CHANGELOG.md`
+- Dynamically load authors for Sphinx docs build
+
+### Changed
+
+- Modernised docs build with `furo` theme and Python 3 syntax/libraries
+  - Moved previous `doc_requirements.txt` into `pyproject.toml`
+- Modernised CI calls and versions (targeting Python 3.13)
+- Updated `README.md` wording to reflect 2026 branding
+- `.gitignore` contents to match `Python.gitignore` from github.com/github/gitignore
+- Modernised URL to Rez docs website
+
+
+## [0.4.1] - 2020-10-27
 
 ### Fixed
 
@@ -14,14 +32,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Missing badges for Sphinx Workflow and GitHub Pages URL.
 
 
-## [0.4.0]
+## [0.4.0] - 2020-10-27
 
 ### Added
 
 - Sphinx Documentation and GitHub Pages deployment (#3).
 
 
-## [0.3.0]
+## [0.3.0] - 2020-10-27
 
 ### Added
 
@@ -34,7 +52,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cleaned up links in README
 
 
-## [0.2.0]
+## [0.2.0] - 2020-07-28
 
 ### Added
 
@@ -47,7 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [Black formatted][black] ([GitHub #5])
 
 
-## [0.1.0]
+## [0.1.0] - 2020-04-20
 
 ### Added
 

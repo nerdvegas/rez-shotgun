@@ -37,5 +37,5 @@
    :hidden:
 
    GitHub Source Code<https://github.com/nerdvegas/rez-shotgun>
-   Rez Wiki<https://github.com/nerdvegas/rez/wiki>
-   tk-multi-launchapp settings<https://github.com/shotgunsoftware/tk-multi-launchapp/blob/master/info.yml#L166-L178>
+   Rez Docs<https://rez.readthedocs.io>
+   tk-multi-launchapp settings<https://github.com/shotgunsoftware/tk-multi-launchapp/blob/master/info.yml#L167-L180>

@@ -1,0 +1,27 @@
+#
+# What this is NOT
+# - an actual PyPI project
+# - or even just a typical Python library/app!
+#
+# What this IS:
+# - Centralised configurations for tools and docs building
+#
+[project]
+name = "rez-shotgun"
+version = "0.5.0"
+description = "Hook and example configs to launch applications in a Rez context"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+
+# (uv) pip install -e ".[docs]"
+# sphinx-build docs docs/_build
+docs = [
+    "sphinx>=8.1",
+    "m2r2",  # mdinclude and lightweight .md parsing
+    "sphinx-autoapi>=0.1.0",
+    "furo",  # Theme
+    "rez >= 3.5",
+]
