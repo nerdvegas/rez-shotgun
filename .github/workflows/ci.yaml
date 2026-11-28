@@ -48,7 +48,6 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Download ${{matrix.tk-config}}
-        if: steps.cache-tk-config.outputs.cache-hit != 'true'
         run: |
           mkdir -vp "${{ runner.temp }}"
           curl -sSL "$SRC_URL" \
