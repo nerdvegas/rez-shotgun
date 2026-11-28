@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased]
+
+This will be adjusted as we slowly update everything for 1.0.0 release, tracked via staging `release-major-1` branch
+
+- [ ] Remove support for old `tk-config-default` (the one not suffixed by `2`)
+- [ ] Target Python 3.9 as a minimum
+  - [ ] Modernise Python language and libraries used
+- [x] Date all releases
+
+
 ## [0.6.0] - 2026-11-29
 
 ### Added
