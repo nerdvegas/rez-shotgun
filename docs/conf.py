@@ -19,7 +19,6 @@ __abs_file__ = os.path.abspath(__file__)
 __repo_docs__ = os.path.dirname(__abs_file__)
 __repo_root__ = os.path.dirname(__repo_docs__)
 __source_dirs__ = [
-    (__repo_root__, "tk-config-default"),
     (__repo_root__, "tk-config-default2"),
 ]
 
@@ -36,7 +35,7 @@ __authors__ = (
 )
 project = "rez-shotgun"
 author = ", ".join(__authors__)
-copyright = "2020, {0}".format(author)
+copyright = "2019-%Y, {0}".format(author)
 
 
 def get_latest_version():
@@ -133,9 +132,6 @@ html_baseurl = "https://{github_user}.github.io/{github_repo}".format(**html_con
 # -- autoapi.extension --------------------------------------------------------
 autoapi_type = "python"
 autoapi_dirs = [os.path.join(*_paths) for _paths in __source_dirs__]
-
-# Helps separate out tk-config-default and tk-config-default2
-autoapi_python_use_implicit_namespaces = True
 
 
 # -- sphinx.ext.intersphinx ---------------------------------------------------
