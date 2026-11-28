@@ -4,12 +4,16 @@
 This is intended to run via 2 GitHub Worflow sequential jobs:
 
     # Prep Job
-    auto-release.py calculate  # Figure out whether to release
+    auto-release.py calculate
 
     # Release Job
     auto-release.py release  # Release based on job's "if" statement
 
-When testing locally, mock both GITHUB_STEP_SUMMARY and GITHUB_OUTPUT variables to paths of temporary files.
+"calculate" exports empty "name" output to indicate abort/skip release, else "name"
+value is the intended, sanitized tag name to GiHub Release as.
+
+When testing locally, mock both GITHUB_STEP_SUMMARY and GITHUB_OUTPUT variables to paths
+of temporary files.
 """
 
 from __future__ import annotations
@@ -24,17 +28,28 @@ from textwrap import dedent
 from types import MappingProxyType
 from typing import Literal, NoReturn
 
-THIS_FILE = Path(__file__).resolve()
-REPO_ROOT = THIS_FILE.parent.parent.parent
+_THIS_FILE = Path(__file__).resolve()
+
+REPO_ROOT = _THIS_FILE.parent.parent.parent
+"""Path to this repository's root folder."""
+
 CHANGELOG = REPO_ROOT / "CHANGELOG.md"
+"""Path to the CHANGELOG file."""
+
 SILENCED = MappingProxyType(
     {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
 )
+"""Kwargs to silence subprocesses."""
+
 SUMMARY = Path(os.environ["GITHUB_STEP_SUMMARY"])
+"""Path to GitHub file that stores Markdown to render as current step's summary."""
+
 OUTPUT = Path(os.environ["GITHUB_OUTPUT"])
+"""Path to GitHub file that stores variable=value pairs for current step's output."""
 
 
 def latest_changelog_release() -> str | None:
+    """Name of the latest release from the `.CHANGELOG` i.e. closest to top of file."""
     result = None
     if CHANGELOG.is_file():
         # It's not big so ok to load into memory
@@ -48,6 +63,7 @@ def latest_changelog_release() -> str | None:
 
 
 def release_notes(release: str) -> str:
+    """Contents of the given release including any links from `.CHANGELOG` file."""
     notes_lines = []
 
     if CHANGELOG.is_file():
@@ -77,20 +93,10 @@ def gh(*args, **kwargs) -> subprocess.CompletedProcess:
     return subprocess.run(["gh", *map(str, args)], check=check, **kwargs)
 
 
-def git(*args, **kwargs) -> subprocess.CompletedProcess:
-    check = kwargs.pop("check", False)
-    return subprocess.run(["git", *map(str, args)], check=check, **kwargs)
-
-
 def git_check_remote_tags(tag: str, **kwargs: object) -> subprocess.CompletedProcess:
-    args = (
-        "ls-remote",
-        "--exit-code",
-        "--tags",
-        "origin",
-        f"refs/tags/{tag}",
-    )
-    return git(*args, **kwargs)
+    args = ["git", "ls-remote", "--exit-code", "--tags", "origin", f"refs/tags/{tag}"]
+    check = kwargs.pop("check", False)
+    return subprocess.run(args, check=check, **kwargs)
 
 
 def ci_print(level: Literal["error", "warning"], msg: str, **kwargs: object) -> None:
