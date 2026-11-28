@@ -2,22 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## [Unreleased]
+## [0.5.0] - 2026-11-28
 
-This will be adjusted as we slowly update everything for 1.0.0 release, tracked via staging `release-major-1` branch
+### Added
 
-- [ ] Modernised repo files and CI
-  - [ ] pre-commit
-  - [ ] ruff
-  - [x] docs theme and build configs
-- [ ] Remove support for old `tk-config-default` (the one not suffixed by `2`)
-- [ ] Target Python 3.9 as a minimum
-  - [ ] Modernise Python language and libraries used
-- [x] Date all releases
+- `pyproject.toml` to centralise future tools and configs
+- Dates to all previous releases in this `CHANGELOG.md`
+
+### Changed
+
+- Modernised docs build with `furo` theme and Python 3 syntax/libraries
+- Updated wording to reflect 2026 branding
+- `.gitignore` contents to match `Python.gitignore` from github.com/github/gitignore
+- Modernised URL to Rez docs
 
 
 ## [0.4.1] - 2020-10-27

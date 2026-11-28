@@ -130,6 +130,9 @@ autoapi_dirs = [
     for _folder in ("tk-config-default", "tk-config-default2")
 ]
 
+# Helps separate out tk-config-default and tk-config-default2
+autoapi_python_use_implicit_namespaces = True
+
 
 # -- sphinx.ext.intersphinx ---------------------------------------------------
 
