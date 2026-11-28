@@ -10,57 +10,52 @@
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 #
-import os
 import re
+from pathlib import Path as __P
 
 import rez
 
-__abs_file__ = os.path.abspath(__file__)
-__repo_docs__ = os.path.dirname(__abs_file__)
-__repo_root__ = os.path.dirname(__repo_docs__)
-__source_dirs__ = [
-    (__repo_root__, "tk-config-default2"),
-]
+__abs_file__ = __P(__file__).resolve()
+__repo_docs__ = __abs_file__.parent
+__repo_root__ = __repo_docs__.parent
+
+
+def __get_authors() -> list[str]:
+    # It's not big so ok to load into memory
+    contents = (__repo_root__ / "AUTHORS.md").read_text()
+    regex = re.compile(r"^\s*-\s*\[([^\]]+)", flags=re.MULTILINE)
+    return [found[1] for found in regex.finditer(contents)]
+
+
+def __get_latest_version() -> str:
+    # It's not big so ok to load into memory
+    contents = (__repo_root__ / "CHANGELOG.md").read_text()
+    regex = re.compile(r"^## \[(\d+\.\d+\.\d+)\]", flags=re.MULTILINE)
+    iter_versions = (found[1] for found in regex.finditer(contents))
+    return next(iter_versions, "unknown")
+
+
+def __ensured_existing_statics(*folder_names) -> list[str]:
+    results = []
+    for entry in folder_names:
+        (__repo_docs__ / entry).mkdir(parents=True, exist_ok=True)
+        results.append(str(entry))
+    return results
 
 
 # -- Project information -----------------------------------------------------
 
-__authors__ = (
-    "Allan Johns",
-    "Renaud Lessard Larouche",
-    "Brendan Abel",
-    "Sebastian Kral",
-    "Liam Hoflay",
-    "Joseph Yu",
-)
+author = ", ".join(__get_authors())
+del __get_authors
+
 project = "rez-shotgun"
-author = ", ".join(__authors__)
 copyright = f"2019-%Y, {author}"
 needs_sphinx = "8.1"  # Minimum for %Y copyright substitution
 
 
-def get_latest_version():
-    """Get first version heading from top of ``CHANGELOG.md``.
-
-    Returns:
-        str: Version number, else "unknown".
-    """
-    found_version = "unknown"
-    version_re = r"^## \[(\d+\.\d+\.\d+)\]"
-
-    with open(os.path.join(__repo_root__, "CHANGELOG.md")) as changelog_file:
-        for line in changelog_file:
-            found = re.search(version_re, line)
-            if found:
-                found_version = found.group(1)
-                break
-
-    return found_version
-
-
 # The full version, including alpha/beta/rc tags
-version = release = get_latest_version()
-del get_latest_version
+version = release = __get_latest_version()
+del __get_latest_version
 
 
 # -- General configuration ---------------------------------------------------
@@ -93,24 +88,13 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "autoapi/index.rst"]
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
 #
-html_theme = "sphinx_rtd_theme"
+html_theme = "furo"
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
 # so a file named "default.css" will overwrite the builtin "default.css".
-html_static_path = ["_static"]
-
-
-def ensure_static_exists():
-    """Make sure ``html_static_path`` exists."""
-    for entry in html_static_path:
-        static_path = os.path.join(__repo_docs__, entry)
-        if not os.path.isdir(static_path):
-            os.makedirs(static_path)
-
-
-ensure_static_exists()
-del ensure_static_exists
+html_static_path = __ensured_existing_statics("_static")
+del __ensured_existing_statics
 
 
 # A dictionary of values to pass into the template engine’s context for
@@ -121,9 +105,18 @@ html_context = {
     "github_user": "nerdvegas",
     "github_repo": "rez-shotgun",
     "github_version": "master",
-    "conf_py_path": "/docs/",
+    "conf_py_path": "docs/",
 }
-
+html_theme_options = {
+    "source_edit_link": "https://github.com/{github_user}/{github_repo}/edit/master/{conf_py_path}{{filename}}".format(
+        **html_context
+    ),
+    "source_repository": "https://github.com/{github_user}/{github_repo}/".format(
+        **html_context
+    ),
+    "source_branch": str(version),
+    "source_directory": html_context["conf_py_path"],
+}
 
 # The URL which points to the root of the HTML documentation.
 # It is used to indicate the location of document like canonical_url.
@@ -132,13 +125,16 @@ html_baseurl = "https://{github_user}.github.io/{github_repo}".format(**html_con
 
 # -- autoapi.extension --------------------------------------------------------
 autoapi_type = "python"
-autoapi_dirs = [os.path.join(*_paths) for _paths in __source_dirs__]
+autoapi_dirs = [
+    str(__repo_root__ / _folder)
+    for _folder in ("tk-config-default", "tk-config-default2")
+]
 
 
 # -- sphinx.ext.intersphinx ---------------------------------------------------
 
 intersphinx_mapping = {
-    "python": ("https://docs.python.org/2", None),
+    "python": ("https://docs.python.org/3", None),
     "tk-core": ("http://developer.shotgunsoftware.com/tk-core", None),
     "rez": (f"https://rez.readthedocs.io/en/{rez.__version__}/", None),
 }
