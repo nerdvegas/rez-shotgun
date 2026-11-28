@@ -21,7 +21,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: 3.13
-          cache: 'pip'
+          # Don't "cache: 'pip'" otherwise changed dependencies won't be picked up
       - run: pip install -e ".[docs]"
       - run: sphinx-build docs docs/_build
       - uses: actions/upload-artifact@v7
