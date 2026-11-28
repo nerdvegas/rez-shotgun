@@ -25,3 +25,10 @@ docs = [
     "furo",  # Theme
     "rez >= 3.5",
 ]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 88
+select = ["ALL"]
+# We'll refine these rules as we go
+ignore = []
