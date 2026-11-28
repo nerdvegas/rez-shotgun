@@ -35,7 +35,8 @@ __authors__ = (
 )
 project = "rez-shotgun"
 author = ", ".join(__authors__)
-copyright = "2019-%Y, {0}".format(author)
+copyright = f"2019-%Y, {author}"
+needs_sphinx = "8.1"  # Minimum for %Y copyright substitution
 
 
 def get_latest_version():
