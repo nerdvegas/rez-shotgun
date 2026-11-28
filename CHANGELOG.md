@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `pyproject.toml` to centralise future tools and configs
 - Dates to all previous releases in this `CHANGELOG.md`
 - Dynamically load authors for Sphinx docs build
+- Auto-release CI
 
 ### Changed
 
