@@ -13,6 +13,8 @@
 import os
 import re
 
+import rez
+
 __abs_file__ = os.path.abspath(__file__)
 __repo_docs__ = os.path.dirname(__abs_file__)
 __repo_root__ = os.path.dirname(__repo_docs__)
@@ -70,7 +72,7 @@ extensions = [
     "sphinx.ext.githubpages",
     "sphinx.ext.intersphinx",
     "sphinx.ext.napoleon",
-    # See doc_requirements.txt
+    # See pyproject.toml:project.optional-dependencies:docs
     "autoapi.extension",
     "sphinx_rtd_theme",
     "m2r2",
@@ -141,5 +143,5 @@ autoapi_python_use_implicit_namespaces = True
 intersphinx_mapping = {
     "python": ("https://docs.python.org/2", None),
     "tk-core": ("http://developer.shotgunsoftware.com/tk-core", None),
-    "rez": ("https://nerdvegas.github.io/rez/", None),
+    "rez": (f"https://rez.readthedocs.io/en/{rez.__version__}/", None),
 }
