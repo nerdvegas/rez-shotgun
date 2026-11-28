@@ -6,11 +6,12 @@ This is intended to run via 2 GitHub Worflow sequential jobs:
     # Prep Job
     auto-release.py calculate
 
-    # Release Job
+    # Release Job, uses RELEASE_NAME env var
     auto-release.py release  # Release based on job's "if" statement
 
 "calculate" exports empty "name" output to indicate abort/skip release, else "name"
-value is the intended, sanitized tag name to GiHub Release as.
+value is the intended, sanitized tag name to GiHub Release as. That value is then set
+as ``RELEASE_NAME`` env var for the release job to use.
 
 When testing locally, mock both GITHUB_STEP_SUMMARY and GITHUB_OUTPUT variables to paths
 of temporary files.
@@ -72,12 +73,12 @@ def release_notes(release: str) -> str:
         link_re = re.compile(r"\[[^\]]+\]:")
 
         # Only fetch first instance of release found from top to bottom
-        in_block = None
+        in_block: None | re.Match | Literal[False] = None
         for line in CHANGELOG.read_text(encoding="utf-8").splitlines():
             if link_re.match(line):
                 notes_lines.append(line)
             elif in_block is None:
-                in_block = bool(start_re.match(line))
+                in_block = start_re.match(line)
             elif in_block:
                 if end_re.match(line):
                     in_block = False
