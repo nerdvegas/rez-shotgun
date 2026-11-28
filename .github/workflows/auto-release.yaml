@@ -13,20 +13,20 @@ jobs:
     name: Calculate Release
     runs-on: ubuntu-latest
     outputs:
-      name: ${{ steps.vars.outputs.name }}
+      name: ${{ steps.calculate.outputs.name }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v7
         with:
           python-version: 3.13
       - name: Calculate variables
-        id: vars
+        id: calculate
         run: python3.13 .github/workflows/auto-release.py calculate
 
   release:
     name: GitHub Release
-    needs: release_vars
-    if: needs.release_vars.outputs.name != ''
+    needs: calculate
+    if: needs.calculate.outputs.name != ''
     runs-on: ubuntu-latest
     env:
       RELEASE_NAME: "${{ needs.release_vars.outputs.name }}"

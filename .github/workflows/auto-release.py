@@ -115,7 +115,7 @@ def fail_bad_release_name(msg: str) -> NoReturn:
 
 
 def calculate() -> None:
-    release_name = None
+    release_name = ""
     changelog_tag = latest_changelog_release()
 
     if not (changelog_tag and isinstance(changelog_tag, str)):
