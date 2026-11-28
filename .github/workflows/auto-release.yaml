@@ -29,7 +29,7 @@ jobs:
     if: needs.calculate.outputs.name != ''
     runs-on: ubuntu-latest
     env:
-      RELEASE_NAME: "${{ needs.release_vars.outputs.name }}"
+      RELEASE_NAME: "${{ needs.calculate.outputs.name }}"
     permissions:
       contents: write
     steps:
