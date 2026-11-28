@@ -17,16 +17,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-python@v2
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: 3.7
-      
-      - run: pip install -r doc_requirements.txt
-      
-      - run: sphinx-build . _build
-        working-directory: docs
-
+          python-version: 3.13
+          cache: 'pip'
+      - run: pip install -e ".[docs]"
+      - run: sphinx-build docs docs/_build
       - uses: actions/upload-artifact@v2
         with:
           name: html-docs
@@ -39,7 +36,7 @@ jobs:
     needs: build
 
     steps:
-      - uses: actions/download-artifact@master
+      - uses: actions/download-artifact@8
         with:
           name: html-docs
           path: .

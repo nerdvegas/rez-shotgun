@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Modernised docs build with `furo` theme and Python 3 syntax/libraries
+- Modernised CI calls and versions
+  - Use caching where available
 - Updated wording to reflect 2026 branding
 - `.gitignore` contents to match `Python.gitignore` from github.com/github/gitignore
 - Modernised URL to Rez docs

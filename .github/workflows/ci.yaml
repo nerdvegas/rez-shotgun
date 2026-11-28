@@ -8,13 +8,14 @@ jobs:
     name: Black formatted
     runs-on: ubuntu-latest
     steps:
-     - uses: actions/checkout@v2
-     - uses: actions/setup-python@v1
+     - uses: actions/checkout@v7
+     - uses: actions/setup-python@v7
        with:
-         python-version: 3.7
+         python-version: 3.13
+         cache: 'pip'
+     - run: pip install black
      - name: Check all Python files
        run: |
-         pip install black
          git ls-files | grep '\.py$' | xargs black
          git diff --color=always --exit-code
 
@@ -43,7 +44,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v1
+        uses: actions/checkout@v7
 
       - name: Download ${{matrix.tk-config}}
         run: |
