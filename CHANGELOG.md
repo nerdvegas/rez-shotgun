@@ -100,6 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [black]: https://black.readthedocs.io/en/stable/
 [GitHub #5]: https://github.com/nerdvegas/rez-shotgun/pull/5
 [GitHub #4]: https://github.com/nerdvegas/rez-shotgun/issues/4
+[0.6.0]: https://github.com/nerdvegas/rez-shotgun/compare/0.5.1...0.6.0
 [0.5.1]: https://github.com/nerdvegas/rez-shotgun/compare/0.5.0...0.5.1
 [0.5.0]: https://github.com/nerdvegas/rez-shotgun/compare/0.4.1...0.5.0
 [0.4.1]: https://github.com/nerdvegas/rez-shotgun/compare/0.4.0...0.4.1
