@@ -1,8 +1,10 @@
-# Configuration file for the Sphinx documentation builder.
-#
-# This file only contains a selection of the most common options. For a full
-# list see the documentation:
-# https://www.sphinx-doc.org/en/master/usage/configuration.html
+# Copyright 2026 rez-shotgun/AUTHORS
+"""Configuration file for the Sphinx documentation builder.
+
+This file only contains a selection of the most common options. For a full
+list see the documentation:
+https://www.sphinx-doc.org/en/master/usage/configuration.html
+"""
 
 # -- Path setup --------------------------------------------------------------
 
@@ -10,12 +12,12 @@
 # add these directories to sys.path here. If the directory is relative to the
 # documentation root, use os.path.abspath to make it absolute, like shown here.
 #
+import pathlib
 import re
-from pathlib import Path as __P
 
 import rez
 
-__abs_file__ = __P(__file__).resolve()
+__abs_file__ = pathlib.Path(__file__).resolve()
 __repo_docs__ = __abs_file__.parent
 __repo_root__ = __repo_docs__.parent
 
@@ -39,7 +41,7 @@ def __get_latest_version() -> str:
     return next(iter_versions, "unknown")
 
 
-def __ensured_existing_statics(*folder_names) -> list[str]:
+def __ensured_existing_statics(*folder_names: str) -> list[str]:
     results = []
     for entry in folder_names:
         (__repo_docs__ / entry).mkdir(parents=True, exist_ok=True)
@@ -53,7 +55,7 @@ author = ", ".join(__get_authors())
 del __get_authors
 
 project = "rez-shotgun"
-copyright = f"2019-%Y, {author}"
+project_copyright = f"2019-%Y, {author}"
 needs_sphinx = "8.1"  # Minimum for %Y copyright substitution
 
 
@@ -100,7 +102,7 @@ html_static_path = __ensured_existing_statics("_static")
 del __ensured_existing_statics
 
 
-# A dictionary of values to pass into the template engine’s context for
+# A dictionary of values to pass into the template engine's context for
 # all pages. Single values can also be put in this dictionary using the
 # -A command-line option of sphinx-build.
 html_context = {
@@ -112,10 +114,10 @@ html_context = {
 }
 html_theme_options = {
     "source_edit_link": "https://github.com/{github_user}/{github_repo}/edit/master/{conf_py_path}{{filename}}".format(
-        **html_context
+        **html_context,
     ),
     "source_repository": "https://github.com/{github_user}/{github_repo}/".format(
-        **html_context
+        **html_context,
     ),
     "source_branch": str(version),
     "source_directory": html_context["conf_py_path"],

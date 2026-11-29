@@ -1,5 +1,6 @@
 #!/bin/env python3.13
-"""Automatically create a release from the latest version in CHANGELOG.md
+# Copyright 2026 rez-shotgun/AUTHORS
+"""Automatically create a release from the latest version in CHANGELOG.md.
 
 This is intended to run via 2 GitHub Worflow sequential jobs:
 
@@ -38,7 +39,7 @@ CHANGELOG = REPO_ROOT / "CHANGELOG.md"
 """Path to the CHANGELOG file."""
 
 SILENCED = MappingProxyType(
-    {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL}
+    {"stdout": subprocess.DEVNULL, "stderr": subprocess.DEVNULL},
 )
 """Kwargs to silence subprocesses."""
 
@@ -73,7 +74,7 @@ def release_notes(release: str) -> str:
         link_re = re.compile(r"\[[^\]]+\]:")
 
         # Only fetch first instance of release found from top to bottom
-        in_block: None | re.Match | Literal[False] = None
+        in_block: re.Match | Literal[False] | None = None
         for line in CHANGELOG.read_text(encoding="utf-8").splitlines():
             if link_re.match(line):
                 notes_lines.append(line)
@@ -89,33 +90,39 @@ def release_notes(release: str) -> str:
     return "\n".join(notes_lines or non_found)
 
 
-def gh(*args, **kwargs) -> subprocess.CompletedProcess:
+def gh(*args: str, **kwargs: object) -> subprocess.CompletedProcess:
+    """Call "gh" GitHub CLI command and return result (default with ``check=False``)."""
     check = kwargs.pop("check", False)
     return subprocess.run(["gh", *map(str, args)], check=check, **kwargs)
 
 
 def git_check_remote_tags(tag: str, **kwargs: object) -> subprocess.CompletedProcess:
+    """Get result from checking git origin for existance of given tag name."""
     args = ["git", "ls-remote", "--exit-code", "--tags", "origin", f"refs/tags/{tag}"]
     check = kwargs.pop("check", False)
     return subprocess.run(args, check=check, **kwargs)
 
 
 def ci_print(level: Literal["error", "warning"], msg: str, **kwargs: object) -> None:
+    """Print with formatting that GitHub can use to decorate CI output with."""
     args = (f"{key}={value}" for key, value in kwargs.items() if value is not None)
     heading = " ".join([level, *args])
     print(f"::{heading}::{msg}")
 
 
 def warn_skip_creation(msg: str) -> None:
+    """Warn skipping release creation with message related to CHANGELOG."""
     ci_print("warning", f"{msg}, skipping creation.", title="CHANGELOG")
 
 
 def fail_bad_release_name(msg: str) -> NoReturn:
+    """Exit CLI with given error message."""
     ci_print("error", msg, title="Release Name")
     sys.exit(1)
 
 
 def calculate() -> None:
+    """Calculate and output new tag name to release, if any."""
     release_name = ""
     changelog_tag = latest_changelog_release()
 
@@ -130,12 +137,12 @@ def calculate() -> None:
 
     elif not (tag := changelog_tag.strip()):
         fail_bad_release_name(
-            f"{changelog_tag!r} must not be empty after trimming whitespace"
+            f"{changelog_tag!r} must not be empty after trimming whitespace",
         )
 
     elif re.search(r"[^\w.-]", tag, flags=re.IGNORECASE):
         fail_bad_release_name(
-            f"{tag!r} should only contain letters, numbers, '.', '_' and '-'"
+            f"{tag!r} should only contain letters, numbers, '.', '_' and '-'",
         )
 
     else:
@@ -151,6 +158,7 @@ def calculate() -> None:
 
 
 def release() -> None:
+    """Release tag name fetched from ``RELEASE_NAME`` env var."""
     tag = os.environ["RELEASE_NAME"]
     gh(
         "release",

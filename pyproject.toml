@@ -20,15 +20,35 @@ dependencies = []
 # sphinx-build docs docs/_build
 docs = [
     "sphinx>=8.1",
-    "m2r2",  # mdinclude and lightweight .md parsing
+    "m2r2",                  # mdinclude and lightweight .md parsing
     "sphinx-autoapi>=0.1.0",
-    "furo",  # Theme
+    "furo",                  # Theme
     "rez >= 3.5",
 ]
+
+# (uv) pip install -e ".[cqa]"
+# pre-commit install
+# pre-commit run --
+cqa = ["pre-commit"]
 
 [tool.ruff]
 target-version = "py39"
 line-length = 88
-select = ["ALL"]
-# We'll refine these rules as we go
-ignore = []
+
+[tool.ruff.lint]
+select = ["ALL"] # We'll refine these rules as we go
+ignore = [
+    "INP001", # We're not a proper library, only standalone hook scripts
+    "S603",   # Tricky-to-prove, up to code reviewers to evaluate subprocess calls
+    "S607",   # Tricky-to-prove, up to code reviewers to evaluate subprocess calls
+    "D203",  # Prefer to have blank lines before class (see D211)
+    "D213",  # Prefer to have summary on first (immediate) line (see D212)
+]
+
+[tool.ruff.per-file-target-version]
+".github/workflows/auto-release.py" = "py313"
+
+[tool.ruff.lint.per-file-ignores]
+".github/workflows/auto-release.py" = [
+    "T201", # "print" deemed acceptable since it's a CLI script
+]
