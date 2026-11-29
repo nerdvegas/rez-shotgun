@@ -21,4 +21,3 @@ settings.tk-multi-launchapp.maya:
   linux_path: "maya"
   mac_path: "Maya.app"
   windows_path: "maya.exe"
-

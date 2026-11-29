@@ -11,6 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [ ] Target Python 3.9 as a minimum
   - [ ] Modernise Python language and libraries used
 
+### Changed
+
+- `rez_app_launch.py` hook now fails on import if `rez` cannot be imported
+
+
 ### Removed
 
 - Old `tk-config-default` (the one not suffixed by `2`)
