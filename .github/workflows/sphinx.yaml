@@ -1,7 +1,5 @@
 name: Sphinx Documentation
 on:
-  release:
-    types: [published]
   push:
     branches: [master]
     paths: &docs-paths
@@ -25,37 +23,28 @@ jobs:
       - run: >-
           sphinx-build --fresh-env --show-traceback -vv
           docs docs/_build
-      - uses: actions/upload-artifact@v7
+
+      - name: Upload static files as artifact
+        id: deployment
+        uses: actions/upload-pages-artifact@v5
         with:
-          name: html-docs
           path: docs/_build
 
-  publish:
-    name: Publish to GitHub Pages
-    runs-on: ubuntu-latest
-    if: github.event_name == 'release' && github.event.action == 'published'
+  deploy:
+    if: false  # Switch to one below once GitHub Pages has been enabled: https://github.com/nerdvegas/rez-shotgun/settings/pages
+    # if: github.event_name != 'pull_request'
+
     needs: build
+    permissions:
+      pages: write      # to deploy to Pages
+      id-token: write   # to verify the deployment originates from an appropriate source
 
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/download-artifact@8
-        with:
-          name: html-docs
-          path: .
-
-      - name: Setup git repository
-        run: |
-          git config --global color.ui always
-          git init .
-          git config --global user.name "github.com/${{ github.actor }}"
-          git config --global user.email "${{ github.actor }}@${{ github.sha }}"
-          git remote add origin "https://${{ github.actor }}:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
-          git checkout -B gh-pages
-
-      - name: Git commit, force push gh-pages
-        run: |
-          git add .
-          git commit \
-              -m "Generated from GitHub '${{ github.workflow }}' Workflow" \
-              -m "See https://github.com/${{ github.repository }}/runs/${GITHUB_ACTION}" \
-              && git push --force origin gh-pages \
-              || echo "Nothing new to commit and push"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

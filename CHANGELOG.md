@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [0.6.0] - 2026-11-29
+
+### Added
+
+- `pre-commit` config that uses `ruff`
+  - Switched CI from `black` to `pre-commit`
+
+### Changed
+
+- Switched to `ruff` for format and lint
+  - Formatted and linted non `tk-config-default*` files
+- Modernised Sphinx CI deploy steps
+
+
 ## [0.5.1] - 2026-11-28
 
 ### Fixed
@@ -86,6 +100,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [black]: https://black.readthedocs.io/en/stable/
 [GitHub #5]: https://github.com/nerdvegas/rez-shotgun/pull/5
 [GitHub #4]: https://github.com/nerdvegas/rez-shotgun/issues/4
+[0.6.0]: https://github.com/nerdvegas/rez-shotgun/compare/0.5.1...0.6.0
 [0.5.1]: https://github.com/nerdvegas/rez-shotgun/compare/0.5.0...0.5.1
 [0.5.0]: https://github.com/nerdvegas/rez-shotgun/compare/0.4.1...0.5.0
 [0.4.1]: https://github.com/nerdvegas/rez-shotgun/compare/0.4.0...0.4.1
