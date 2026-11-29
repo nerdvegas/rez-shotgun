@@ -28,7 +28,7 @@ docs = [
 
 # (uv) pip install -e ".[cqa]"
 # pre-commit install
-# pre-commit run --
+# pre-commit run -a
 cqa = ["pre-commit"]
 
 [tool.ruff]
@@ -46,7 +46,7 @@ ignore = [
 ]
 
 [tool.ruff.per-file-target-version]
-".github/workflows/auto-release.py" = "py313"
+".github/workflows/auto-release.py" = "py313"  # Standalone script
 
 [tool.ruff.lint.per-file-ignores]
 ".github/workflows/auto-release.py" = [

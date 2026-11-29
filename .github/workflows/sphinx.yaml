@@ -1,8 +1,7 @@
 name: Sphinx Documentation
 on:
   push:
-    # branches: [master]
-    branches: [ruff-pre-commit-gh-pages]  # Revert to above after testing
+    branches: [master]
     paths: &docs-paths
       - "docs/**"
       - "tk-*/**/*.py"
@@ -31,22 +30,19 @@ jobs:
         with:
           path: docs/_build
 
-  # Deploy job
   deploy:
-    # Add a dependency to the build job
-    needs: build
+    if: false  # Switch to one below once GitHub Pages has been enabled: https://github.com/nerdvegas/rez-shotgun/settings/pages
+    # if: github.event_name != 'pull_request'
 
-    # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
+    needs: build
     permissions:
       pages: write      # to deploy to Pages
       id-token: write   # to verify the deployment originates from an appropriate source
 
-    # Deploy to the github-pages environment
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
-    # Specify runner + deployment step
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to GitHub Pages
