@@ -50,11 +50,11 @@ import logging
 import os
 import subprocess
 import sys
-from collections.abc import Sequence
+from collections.abc import Generator, Sequence
 from io import StringIO
 from pathlib import Path
 from shutil import which
-from typing import TYPE_CHECKING, TypedDict, Union
+from typing import TYPE_CHECKING, Any, TypedDict, Union
 
 import sgtk
 
@@ -100,16 +100,6 @@ if not TYPE_CHECKING:
     ResolvedContext = _ResolvedContext
 
 
-def re_fetched_config() -> Config:
-    """Reload and return re-calculated rez config instance."""
-    return importlib.reload(_rez_config).config
-
-
-def reset_session_resolves() -> None:
-    """Reset cached resolves in for the current Python/rez runtime."""
-    _system.system.clear_caches()
-
-
 @dataclasses.dataclass
 class Settings:
     """Config for setting up ``rez-env`` equivalent environment."""
@@ -143,15 +133,16 @@ class Settings:
             value = bool(string) and (string in ("true", "yes", "t", "y", "1"))
         return value
 
-    def __setattr__(self, name: str, value: object) -> None:
+    def __setattr__(self, name: str, value: Any) -> None:  # noqa: ANN401  # Any is ok in this context
         """Extend to validate/format raw values before setting them."""
         if name == "timestamp":
             value = self._timestamp(value)
-
-        elif issubclass(dataclasses.fields(self)[name].type, bool):
-            # Only deal with strict boolean fields, not unions
-            value = self._bool(value)
-
+        else:
+            for field in dataclasses.fields(self):
+                # Only deal with strict boolean fields, not unions
+                if field.name == name and field.type is bool:
+                    value = self._bool(value)
+                    break
         super().__setattr__(name, value)
 
 
@@ -163,7 +154,7 @@ class ContextBuilder:
         self.logger = logger
         self._options_args: list[str] = []
         self._request_args: list[str] = []
-        self._build_kwargs: dict[str, str] = {}
+        self._build_kwargs: dict[str, object] = {}
         self._env_kwargs: dict[str, str] = {}
 
     @property
@@ -225,7 +216,7 @@ class ContextBuilder:
             self.logger.log(level, line)
 
     @contextlib.contextmanager
-    def update_from_config_changes(self, config: Config) -> None:
+    def update_from_config_changes(self, config: Config) -> Generator[None, None, None]:
         """Update the builder from changes in the given config."""
         original_parent_variables = set(config.parent_variables)
         yield
@@ -235,7 +226,6 @@ class ContextBuilder:
                 sorted(new_parent_variables),
             )
 
-    @contextlib.contextmanager
     def update_from_rez(self, settings: Settings, config: Config) -> None:
         """Update the builder from the given rez environment and config."""
         self.options.clear()
@@ -349,10 +339,6 @@ class RezAppLaunch(sgtk.get_hook_baseclass()):
     App = App
     ContextBuilder = ContextBuilder
     Settings = Settings
-    re_fetched_config = re_fetched_config
-    reset_cached_resolves = reset_session_resolves
-    _Result = _Result
-    _Cmd = _Cmd
 
     @property
     def is_dev(self) -> bool:
@@ -369,7 +355,7 @@ class RezAppLaunch(sgtk.get_hook_baseclass()):
         Overriding this is strongly encouraged.
         """
         cmd = self.calculate_cmd(app)
-        command = cmd if isinstance(cmd, str) else subprocess.list2cmdline(cmd.args)
+        command = cmd if isinstance(cmd, str) else subprocess.list2cmdline(cmd)
         return {"command": command, "return_code": os.system(command)}  # noqa: S605  # Match default behavior
 
     def calculate_cmd(
@@ -405,11 +391,11 @@ class RezAppLaunch(sgtk.get_hook_baseclass()):
         builder = self.ContextBuilder(self.logger)
         with builder.update_from_config_changes(config):
             self.configure_rez_config(app, settings, config)
-        if settings.use_dump_config:
+        if settings.dump_config_used:
             for key, value in sorted(config.data.items()):
                 self.logger.debug("rez config:%s: %r", key, value)
 
-        builder.requests = self.create_rez_requests(app, settings, config)
+        builder.requests.extend(self.create_rez_requests(app, settings, config))
         builder.update_from_rez(settings, config)
         context = builder.build()
 
@@ -426,6 +412,16 @@ class RezAppLaunch(sgtk.get_hook_baseclass()):
             **self.calculate_rez_shell_kwargs(app, settings, config, cmd, env),
         )
         return {"command": command, "return_code": launcher_process.wait()}
+
+    @staticmethod
+    def re_fetched_config() -> Config:
+        """Reload and return re-calculated rez config instance."""
+        return importlib.reload(_rez_config).config
+
+    @staticmethod
+    def reset_session_resolves() -> None:
+        """Reset cached resolves in for the current Python/rez runtime."""
+        _system.system.clear_caches()
 
     def configure_rez_config(
         self,
@@ -446,7 +442,12 @@ class RezAppLaunch(sgtk.get_hook_baseclass()):
         else:
             self.logger.debug("PYTHONPATH already in rez config parent_variables")
 
-    def create_rez_requests(self, app: App, settings: Settings) -> list[str]:
+    def create_rez_requests(
+        self,
+        app: App,
+        settings: Settings,
+        config: Config,
+    ) -> list[str]:
         """Create rez package requests for the given app and rez environment.
 
         This is used to construct `.ResolvedContext`.
